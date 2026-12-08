@@ -1,8 +1,17 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
-}
-
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+@{ ViewData["Title"] = "Home"; }
+<div class="text-center py-4">
+    <h1>Where to next?</h1>
+    <p class="lead">Search flights and hotels with GBC Travel.</p>
+</div>
+<div class="row g-3">
+    @foreach (var (controller, hint) in new[] { ("Flights", "Airline or city"), ("Hotels", "Hotel name or city") })
+    {
+        <form asp-controller="@controller" asp-action="Index" method="get" class="col-md-6">
+            <h4>@controller</h4>
+            <div class="input-group">
+                <input name="searchString" class="form-control" placeholder="@hint" />
+                <button class="btn btn-primary">Search</button>
+            </div>
+        </form>
+    }
 </div>

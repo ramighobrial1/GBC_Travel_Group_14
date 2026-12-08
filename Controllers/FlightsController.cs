@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using GBC_Travel_Group_48.Data;
 using GBC_Travel_Group_48.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -16,7 +17,7 @@ namespace GBC_Travel_Group_48.Controllers
 
         // GET: Flights
         // GET: Flights
-        public async Task<IActionResult> Index(string searchString)
+        public async Task<IActionResult> Index(string searchString, decimal? maxPrice, string? sort)
         {
             var flights = from f in _context.Flights
                 select f;
@@ -25,6 +26,9 @@ namespace GBC_Travel_Group_48.Controllers
             {
                 flights = flights.Where(s => s.Destination.Contains(searchString) || s.Origin.Contains(searchString) || s.Airline.Contains(searchString));
             }
+
+            if (maxPrice.HasValue) flights = flights.Where(x => x.Price <= maxPrice);
+            flights = sort == "price_desc" ? flights.OrderByDescending(x => x.Price) : flights.OrderBy(x => x.Price);
 
             return View(await flights.ToListAsync());
         }
@@ -42,12 +46,14 @@ namespace GBC_Travel_Group_48.Controllers
         }
 
         // GET: Flights/Create
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             return View();
         }
 
         // POST: Flights/Create
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("FlightId,Airline,FlightNumber,Origin,Destination,DepartureTime,ArrivalTime,Price,SeatsAvailable")] Flight flight)
@@ -65,6 +71,7 @@ namespace GBC_Travel_Group_48.Controllers
             return View(flight);
         }
         // GET: Flights/Edit/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null) return NotFound();
@@ -76,6 +83,7 @@ namespace GBC_Travel_Group_48.Controllers
         }
 
         // POST: Flights/Edit/5
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("FlightId,Airline,FlightNumber,Origin,Destination,DepartureTime,ArrivalTime,Price,SeatsAvailable")] Flight flight)
@@ -104,6 +112,7 @@ namespace GBC_Travel_Group_48.Controllers
         }
 
         // GET: Flights/Delete/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null) return NotFound();
@@ -116,6 +125,7 @@ namespace GBC_Travel_Group_48.Controllers
         }
 
         // POST: Flights/Delete/5
+        [Authorize(Roles = "Admin")]
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)

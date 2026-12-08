@@ -14,7 +14,7 @@ namespace GBC_Travel_Group_48.Models
         [StringLength(150)]
         public string Location { get; set; } = string.Empty;
 
-        [Range(1, 10, ErrorMessage = "Star rating must be between 1 and 10.")]
+        [Range(1, 5, ErrorMessage = "Star rating must be between 1 and 5.")]
         public int StarRating { get; set; }
 
         [Range(0.01, 10000.00, ErrorMessage = "Price per night must be greater than zero.")]

@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using GBC_Travel_Group_48.Data;
 using GBC_Travel_Group_48.Models;
 using Microsoft.AspNetCore.Mvc;
@@ -28,15 +29,17 @@ namespace GBC_Travel_Group_48.Controllers
         }
 
         // GET: Hotels/Create
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             return View();
         }
 
         // POST: Hotels/Create
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("HotelId,Name,Location,StarRating,PricePerNight")] Hotel hotel)
+        public async Task<IActionResult> Create([Bind("HotelId,Name,Location,StarRating,PricePerNight,RoomsAvailable,Amenities,ImageUrl")] Hotel hotel)
         {
             if (ModelState.IsValid)
             {
@@ -47,6 +50,7 @@ namespace GBC_Travel_Group_48.Controllers
             return View(hotel);
         }
         // GET: Hotels/Edit/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null) return NotFound();
@@ -58,9 +62,10 @@ namespace GBC_Travel_Group_48.Controllers
         }
 
         // POST: Hotels/Edit/5
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("HotelId,Name,Location,StarRating,PricePerNight")] Hotel hotel)
+        public async Task<IActionResult> Edit(int id, [Bind("HotelId,Name,Location,StarRating,PricePerNight,RoomsAvailable,Amenities,ImageUrl")] Hotel hotel)
         {
             if (id != hotel.HotelId) return NotFound();
 
@@ -82,6 +87,7 @@ namespace GBC_Travel_Group_48.Controllers
         }
 
         // GET: Hotels/Delete/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null) return NotFound();
@@ -94,6 +100,7 @@ namespace GBC_Travel_Group_48.Controllers
         }
 
         // POST: Hotels/Delete/5
+        [Authorize(Roles = "Admin")]
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -107,7 +114,7 @@ namespace GBC_Travel_Group_48.Controllers
             return RedirectToAction(nameof(Index));
         }
         // GET: Hotels
-        public async Task<IActionResult> Index(string searchString)
+        public async Task<IActionResult> Index(string searchString, decimal? maxPrice, string? sort)
         {
             var hotels = from h in _context.Hotels
                 select h;
@@ -116,6 +123,9 @@ namespace GBC_Travel_Group_48.Controllers
             {
                 hotels = hotels.Where(s => s.Location.Contains(searchString) || s.Name.Contains(searchString));
             }
+
+            if (maxPrice.HasValue) hotels = hotels.Where(x => x.PricePerNight <= maxPrice);
+            hotels = sort == "price_desc" ? hotels.OrderByDescending(x => x.PricePerNight) : hotels.OrderBy(x => x.PricePerNight);
 
             return View(await hotels.ToListAsync());
         }
