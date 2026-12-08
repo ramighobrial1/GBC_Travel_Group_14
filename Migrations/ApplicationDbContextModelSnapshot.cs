@@ -22,6 +22,102 @@ namespace GBC_Travel_Group_48.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("GBC_Travel_Group_48.Models.CarRental", b =>
+                {
+                    b.Property<int>("CarRentalId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("CarRentalId"));
+                    NpgsqlPropertyBuilderExtensions.HasIdentityOptions(b.Property<int>("CarRentalId"), 100L, null, null, null, null, null);
+
+                    b.Property<string>("CarType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<int>("CarsAvailable")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Company")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("ImageUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("Model")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("PickupLocation")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("character varying(150)");
+
+                    b.Property<decimal>("PricePerDay")
+                        .HasColumnType("numeric");
+
+                    b.HasKey("CarRentalId");
+
+                    b.ToTable("CarRentals");
+
+                    b.HasData(
+                        new
+                        {
+                            CarRentalId = 1,
+                            CarType = "Sedan",
+                            CarsAvailable = 6,
+                            Company = "Enterprise",
+                            Model = "Toyota Corolla",
+                            PickupLocation = "Toronto, ON",
+                            PricePerDay = 59m
+                        },
+                        new
+                        {
+                            CarRentalId = 2,
+                            CarType = "SUV",
+                            CarsAvailable = 4,
+                            Company = "Avis",
+                            Model = "Honda CR-V",
+                            PickupLocation = "Toronto, ON",
+                            PricePerDay = 85m
+                        },
+                        new
+                        {
+                            CarRentalId = 3,
+                            CarType = "Convertible",
+                            CarsAvailable = 2,
+                            Company = "Hertz",
+                            Model = "Ford Mustang",
+                            PickupLocation = "Vancouver, BC",
+                            PricePerDay = 120m
+                        },
+                        new
+                        {
+                            CarRentalId = 4,
+                            CarType = "Economy",
+                            CarsAvailable = 8,
+                            Company = "Budget",
+                            Model = "Kia Rio",
+                            PickupLocation = "Ottawa, ON",
+                            PricePerDay = 45m
+                        },
+                        new
+                        {
+                            CarRentalId = 5,
+                            CarType = "Minivan",
+                            CarsAvailable = 3,
+                            Company = "Enterprise",
+                            Model = "Dodge Grand Caravan",
+                            PickupLocation = "Calgary, AB",
+                            PricePerDay = 95m
+                        });
+                });
+
             modelBuilder.Entity("GBC_Travel_Group_48.Models.Flight", b =>
                 {
                     b.Property<int>("FlightId")
