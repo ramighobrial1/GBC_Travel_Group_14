@@ -1,0 +1,33 @@
+@model IEnumerable<GBC_Travel_Group_48.Models.CarRental>
+@{ var admin = User.IsInRole("Admin"); }
+<h2>Car Rentals</h2>
+<form asp-action="Index" method="get" class="input-group mb-3">
+    <input name="location" class="form-control" placeholder="Pickup location" value="@Context.Request.Query["location"]" />
+    <input name="carType" class="form-control" placeholder="Car type (e.g. SUV)" value="@Context.Request.Query["carType"]" />
+    <button type="submit" class="btn btn-outline-primary">Search</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+</form>
+@if (admin) { <a asp-action="Create" class="btn btn-success mb-2">Add New Car Rental</a> }
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr><th>Company</th><th>Model</th><th>Type</th><th>Pickup</th><th>Price/Day</th><th>Available</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+    @foreach (var car in Model)
+    {
+        <tr>
+            <td>@car.Company</td><td>@car.Model</td><td>@car.CarType</td><td>@car.PickupLocation</td>
+            <td>$@car.PricePerDay.ToString("N2")</td><td>@car.CarsAvailable</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@car.CarRentalId" class="btn btn-sm btn-info">Details</a>
+                @if (admin)
+                {
+                    <a asp-action="Edit" asp-route-id="@car.CarRentalId" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@car.CarRentalId" class="btn btn-sm btn-danger">Delete</a>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+@if (!Model.Any()) { <p class="alert alert-info">No results match your search.</p> }

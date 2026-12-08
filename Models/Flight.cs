@@ -28,7 +28,7 @@ namespace GBC_Travel_Group_48.Models
         [DataType(DataType.DateTime)]
         public DateTime ArrivalTime { get; set; }
 
-        [Range(0.01, 10000.00, ErrorMessage = "Price must be greater than zero.")]
+        [Range(0.01, 10000.00, ErrorMessage = "Price must be between $0.01 and $10,000.")]
         public decimal Price { get; set; }
 
         [Range(0, 1000, ErrorMessage = "Seats available must be a positive number.")]

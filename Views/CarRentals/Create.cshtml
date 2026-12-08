@@ -1,0 +1,9 @@
+@model GBC_Travel_Group_48.Models.CarRental
+<h2>Create Car Rental</h2>
+<form asp-action="Create" class="col-md-6">
+    
+    <partial name="_Form" />
+    <button type="submit" class="btn btn-primary">Create</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

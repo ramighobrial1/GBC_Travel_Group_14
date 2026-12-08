@@ -121,7 +121,7 @@ namespace GBC_Travel_Group_48.Controllers
 
             if (!String.IsNullOrEmpty(searchString))
             {
-                hotels = hotels.Where(s => s.Location.Contains(searchString) || s.Name.Contains(searchString));
+                hotels = hotels.Where(s => s.Location.ToLower().Contains(searchString.ToLower()) || s.Name.ToLower().Contains(searchString.ToLower()));
             }
 
             if (maxPrice.HasValue) hotels = hotels.Where(x => x.PricePerNight <= maxPrice);

@@ -14,6 +14,7 @@ namespace GBC_Travel_Group_48.Data
 
         public DbSet<Hotel> Hotels { get; set; }
         public DbSet<Flight> Flights { get; set; }
+        public DbSet<CarRental> CarRentals { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -22,6 +23,16 @@ namespace GBC_Travel_Group_48.Data
             // Start new ids after the seeded ones (PostgreSQL)
             modelBuilder.Entity<Hotel>().Property(h => h.HotelId).HasIdentityOptions(startValue: 100);
             modelBuilder.Entity<Flight>().Property(x => x.FlightId).HasIdentityOptions(startValue: 100);
+
+            // Seed Car Rentals
+            modelBuilder.Entity<CarRental>().Property(c => c.CarRentalId).HasIdentityOptions(startValue: 100);
+            modelBuilder.Entity<CarRental>().HasData(
+                new CarRental { CarRentalId = 1, Company = "Enterprise", Model = "Toyota Corolla", CarType = "Sedan", PickupLocation = "Toronto, ON", PricePerDay = 59m, CarsAvailable = 6 },
+                new CarRental { CarRentalId = 2, Company = "Avis", Model = "Honda CR-V", CarType = "SUV", PickupLocation = "Toronto, ON", PricePerDay = 85m, CarsAvailable = 4 },
+                new CarRental { CarRentalId = 3, Company = "Hertz", Model = "Ford Mustang", CarType = "Convertible", PickupLocation = "Vancouver, BC", PricePerDay = 120m, CarsAvailable = 2 },
+                new CarRental { CarRentalId = 4, Company = "Budget", Model = "Kia Rio", CarType = "Economy", PickupLocation = "Ottawa, ON", PricePerDay = 45m, CarsAvailable = 8 },
+                new CarRental { CarRentalId = 5, Company = "Enterprise", Model = "Dodge Grand Caravan", CarType = "Minivan", PickupLocation = "Calgary, AB", PricePerDay = 95m, CarsAvailable = 3 }
+            );
 
             // Seed Hotels
             modelBuilder.Entity<Hotel>().HasData(

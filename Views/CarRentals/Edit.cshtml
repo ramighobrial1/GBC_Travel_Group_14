@@ -1,0 +1,9 @@
+@model GBC_Travel_Group_48.Models.CarRental
+<h2>Edit Car Rental</h2>
+<form asp-action="Edit" class="col-md-6">
+    <input type="hidden" asp-for="CarRentalId" />
+    <partial name="_Form" />
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

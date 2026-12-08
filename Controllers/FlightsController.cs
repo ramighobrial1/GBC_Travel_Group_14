@@ -24,7 +24,7 @@ namespace GBC_Travel_Group_48.Controllers
 
             if (!String.IsNullOrEmpty(searchString))
             {
-                flights = flights.Where(s => s.Destination.Contains(searchString) || s.Origin.Contains(searchString) || s.Airline.Contains(searchString));
+                flights = flights.Where(s => s.Destination.ToLower().Contains(searchString.ToLower()) || s.Origin.ToLower().Contains(searchString.ToLower()) || s.Airline.ToLower().Contains(searchString.ToLower()));
             }
 
             if (maxPrice.HasValue) flights = flights.Where(x => x.Price <= maxPrice);
