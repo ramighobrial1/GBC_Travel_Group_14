@@ -15,4 +15,5 @@
     <dt class="col-sm-2">@Html.DisplayNameFor(m => m.CarsAvailable)</dt>
     <dd class="col-sm-10">@Model.CarsAvailable</dd>
 </dl>
+<a asp-controller="Bookings" asp-action="Create" asp-route-carRentalId="@Model.CarRentalId" class="btn btn-primary">Book</a>
 <a asp-action="Index" class="btn btn-secondary">Back to List</a>

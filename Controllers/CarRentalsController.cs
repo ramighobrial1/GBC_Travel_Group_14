@@ -55,6 +55,12 @@ public class CarRentalsController(ApplicationDbContext context, ILogger<CarRenta
     [HttpPost, ActionName("Delete"), ValidateAntiForgeryToken, Authorize(Roles = "Admin")]
     public async Task<IActionResult> DeleteConfirmed(int id)
     {
+            if (await context.Bookings.AnyAsync(b => b.CarRentalId == id))
+            {
+                TempData["Error"] = "This listing has bookings, so it cannot be deleted.";
+                return RedirectToAction(nameof(Index));
+            }
+
         var car = await context.CarRentals.FindAsync(id);
         if (car == null) return NotFound();
         context.Remove(car);

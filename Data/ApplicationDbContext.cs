@@ -14,6 +14,7 @@ namespace GBC_Travel_Group_48.Data
 
         public DbSet<Hotel> Hotels { get; set; }
         public DbSet<Flight> Flights { get; set; }
+        public DbSet<Booking> Bookings { get; set; }
         public DbSet<CarRental> CarRentals { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
@@ -23,6 +24,11 @@ namespace GBC_Travel_Group_48.Data
             // Start new ids after the seeded ones (PostgreSQL)
             modelBuilder.Entity<Hotel>().Property(h => h.HotelId).HasIdentityOptions(startValue: 100);
             modelBuilder.Entity<Flight>().Property(x => x.FlightId).HasIdentityOptions(startValue: 100);
+
+            // A listing with bookings cannot be deleted
+            modelBuilder.Entity<Booking>().HasOne(b => b.Flight).WithMany().HasForeignKey(b => b.FlightId).OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<Booking>().HasOne(b => b.Hotel).WithMany().HasForeignKey(b => b.HotelId).OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<Booking>().HasOne(b => b.CarRental).WithMany().HasForeignKey(b => b.CarRentalId).OnDelete(DeleteBehavior.Restrict);
 
             // Seed Car Rentals
             modelBuilder.Entity<CarRental>().Property(c => c.CarRentalId).HasIdentityOptions(startValue: 100);

@@ -1,0 +1,37 @@
+@model GBC_Travel_Group_48.Models.BookingForm
+@{
+    var item = (GBC_Travel_Group_48.Models.Listing)ViewBag.Listing;
+    var quantityLabel = item.Service == "Flight" ? "Passengers" : item.Service == "Hotel" ? "Rooms" : "Cars";
+}
+<h2>Book: @item.Name</h2>
+<p>@item.Details<br />
+   <strong>$@item.Price.ToString("N2")</strong> @(item.Per == null ? "per passenger" : "per " + item.Per)<br />
+   @item.Available @item.Unit available<br />
+   Booking for @User.Identity?.Name</p>
+<form asp-action="Create" method="post" class="col-md-6">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" asp-for="FlightId" />
+    <input type="hidden" asp-for="HotelId" />
+    <input type="hidden" asp-for="CarRentalId" />
+    @if (item.Per != null)
+    {
+        <div class="mb-3">
+            <label asp-for="StartDate">@(item.Service == "Hotel" ? "Check-in date" : "Pickup date")</label>
+            <input asp-for="StartDate" class="form-control" />
+            <span asp-validation-for="StartDate" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Duration">Number of @(item.Per)s</label>
+            <input asp-for="Duration" class="form-control" />
+            <span asp-validation-for="Duration" class="text-danger"></span>
+        </div>
+    }
+    <div class="mb-3">
+        <label asp-for="Quantity">@quantityLabel</label>
+        <input asp-for="Quantity" class="form-control" />
+        <span asp-validation-for="Quantity" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Confirm Booking</button>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -33,6 +33,7 @@
         <dd class="col-sm-10">@Model.SeatsAvailable</dd>
     </dl>
     <div>
-        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        <a asp-controller="Bookings" asp-action="Create" asp-route-flightId="@Model.FlightId" class="btn btn-primary">Book</a>
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>
     </div>
 </div>

@@ -130,6 +130,12 @@ namespace GBC_Travel_Group_48.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
+            if (await _context.Bookings.AnyAsync(b => b.FlightId == id))
+            {
+                TempData["Error"] = "This listing has bookings, so it cannot be deleted.";
+                return RedirectToAction(nameof(Index));
+            }
+
             var flight = await _context.Flights.FindAsync(id);
             if (flight != null)
             {
