@@ -1,3 +1,4 @@
+using GBC_Travel_Group_48.Middleware;
 using GBC_Travel_Group_48.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
@@ -23,10 +24,11 @@ await IdentitySeeder.SeedAsync(app.Services);
 
 
 // Configure the HTTP request pipeline.
+app.UseMiddleware<RequestLoggingMiddleware>();
+app.UseExceptionHandler("/Home/Error");
+app.UseStatusCodePagesWithReExecute("/Home/StatusPage/{0}");
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
@@ -40,7 +42,7 @@ app.MapStaticAssets();
 
 app.MapControllerRoute(
         name: "default",
-        pattern: "{controller=Home}/{action=Index}/{id?}")
+        pattern: "{controller=Home}/{action=Index}/{id:int?}")
     .WithStaticAssets();
 
 

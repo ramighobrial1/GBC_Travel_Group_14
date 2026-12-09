@@ -10,9 +10,12 @@ namespace GBC_Travel_Group_48.Controllers
     {
         private readonly ApplicationDbContext _context;
 
-        public HotelsController(ApplicationDbContext context)
+        private readonly ILogger<HotelsController> _logger;
+
+        public HotelsController(ApplicationDbContext context, ILogger<HotelsController> logger)
         {
             _context = context;
+            _logger = logger;
         }
 
         // GET: Hotels/Details/5
@@ -45,6 +48,8 @@ namespace GBC_Travel_Group_48.Controllers
             {
                 _context.Add(hotel);
                 await _context.SaveChangesAsync();
+                _logger.LogInformation("Hotel {Id} created", hotel.HotelId);
+                TempData["Success"] = $"Hotel \"{hotel.Name}\" was created.";
                 return RedirectToAction(nameof(Index));
             }
             return View(hotel);
@@ -75,9 +80,12 @@ namespace GBC_Travel_Group_48.Controllers
                 {
                     _context.Update(hotel);
                     await _context.SaveChangesAsync();
+                _logger.LogInformation("Hotel {Id} updated", hotel.HotelId);
+                TempData["Success"] = $"Hotel \"{hotel.Name}\" was updated.";
                 }
-                catch (DbUpdateConcurrencyException)
+                catch (DbUpdateConcurrencyException ex)
                 {
+                    _logger.LogError(ex, "Could not update listing {Id}", id);
                     if (!_context.Hotels.Any(e => e.HotelId == hotel.HotelId)) return NotFound();
                     else throw;
                 }
@@ -116,6 +124,8 @@ namespace GBC_Travel_Group_48.Controllers
             {
                 _context.Hotels.Remove(hotel);
                 await _context.SaveChangesAsync();
+                _logger.LogInformation("Hotel {Id} deleted", hotel.HotelId);
+                TempData["Success"] = $"Hotel \"{hotel.Name}\" was deleted.";
             }
             return RedirectToAction(nameof(Index));
         }

@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using GBC_Travel_Group_48.Models;
 
@@ -18,6 +19,11 @@ public class HomeController : Controller
         return View();
     }
 
+    public IActionResult StatusPage(int id)
+    {
+        return View(id == 404 ? "NotFound" : "Error", new ErrorViewModel { RequestId = HttpContext.TraceIdentifier });
+    }
+
     public IActionResult Privacy()
     {
         return View();
@@ -26,6 +32,8 @@ public class HomeController : Controller
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
     public IActionResult Error()
     {
+        var feature = HttpContext.Features.Get<IExceptionHandlerPathFeature>();
+        if (feature != null) _logger.LogError(feature.Error, "Unhandled error on {Path}", feature.Path);
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
 }

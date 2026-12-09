@@ -10,9 +10,12 @@ namespace GBC_Travel_Group_48.Controllers
     {
         private readonly ApplicationDbContext _context;
 
-        public FlightsController(ApplicationDbContext context)
+        private readonly ILogger<FlightsController> _logger;
+
+        public FlightsController(ApplicationDbContext context, ILogger<FlightsController> logger)
         {
             _context = context;
+            _logger = logger;
         }
 
         // GET: Flights
@@ -66,6 +69,8 @@ namespace GBC_Travel_Group_48.Controllers
 
                 _context.Add(flight);
                 await _context.SaveChangesAsync();
+                _logger.LogInformation("Flight {Id} created", flight.FlightId);
+                TempData["Success"] = $"Flight \"{flight.FlightNumber}\" was created.";
                 return RedirectToAction(nameof(Index));
             }
             return View(flight);
@@ -100,9 +105,12 @@ namespace GBC_Travel_Group_48.Controllers
 
                     _context.Update(flight);
                     await _context.SaveChangesAsync();
+                _logger.LogInformation("Flight {Id} updated", flight.FlightId);
+                TempData["Success"] = $"Flight \"{flight.FlightNumber}\" was updated.";
                 }
-                catch (DbUpdateConcurrencyException)
+                catch (DbUpdateConcurrencyException ex)
                 {
+                    _logger.LogError(ex, "Could not update listing {Id}", id);
                     if (!_context.Flights.Any(e => e.FlightId == flight.FlightId)) return NotFound();
                     else throw;
                 }
@@ -141,6 +149,8 @@ namespace GBC_Travel_Group_48.Controllers
             {
                 _context.Flights.Remove(flight);
                 await _context.SaveChangesAsync();
+                _logger.LogInformation("Flight {Id} deleted", flight.FlightId);
+                TempData["Success"] = $"Flight \"{flight.FlightNumber}\" was deleted.";
             }
             return RedirectToAction(nameof(Index));
         }
